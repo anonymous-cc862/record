@@ -1,0 +1,194 @@
+喂？Hello？
+喂，Hello Alan，你好。
+你好，你好。
+Hello。怎么样，最近还好吗？
+啊，最近还行。
+你现在在 office 还是在家？
+啊，我今天在家。
+Okay，okay。
+行，那那……对，那咱就 simple 聊吧。对，就是……啊，这是……先给你一个就 high-level update。对，就……对，我分……就是我本来的……啊，就很……很久以前我的 intention 是，就是我们会有比较 regular 的 one-to-one catch up，但是今年的 market 啊，啊，kind of stressful。就 year-to-date US basically 啊，就是 firm as a whole and team as a whole as well as 就是 average performance，I think should be basically flat。啊，然后接下来……就还有不到两个礼拜 end of year 就是应该也不会有什么大的起色，所以 yeah，it's a really tough year。所以……啊，所以大多数时候，就包括接下去这段时间，就是……啊，就 during the day 就是……啊，精力还是很有限，所以……啊，对，所以 as a result 就今年，就我们直接啊，catch up 的机会没有想象那么多。啊，that being said，我觉得，就是 your research 还是 progressed as uh as expected。啊，所以，对。啊，again，就是 appreciate uh the effort。对，so……然后……就是……就是……你最……就是你的，就是你最近发的 update，啊，就是他简单就是跟你 catch up 一下。一个是……啊啊，对，一个是那个……这是你，就你今天 share 的这个这个 research，现在这个……啊，现在就还在 staging 的 folder 里面是吗？
+对，我现在没有把它，因为，呃，就是这……这个 version，呃，我们是做了 production，然后它其实每天都在输出一个 predict file，然后您当时说那个 universe data 更新了一下，然后我就重新训练了一遍 2026 年，呃，1 月到 12 月 4 号的呃，预测，模型和预测，然后放在这个 staging 里面。
+啊，所以我看了 staging 的 PnL curve，就 1 月份它就非常 flat 那段时间，啊，就他，然后跟 prod test 啊，挺不一样的，就那段时间的 data，啊，就是对吗？
+呃……data，呃，就是我感觉它这一段时间，呃，我……我之后可能再去看一下，因为我感觉是这段时间没有那个 warm up，就是因为它做那个，做这个 PnL 的时候，呃，我像那个之前我们做 research 的时候，我都是把前面一段时间的那个 prediction 先可能往后推迟两三个月再去做回测。啊，因为前面一段时间，呃，有一些，呃，就是那个 stock，它可能就是……就是不在这个时间段之内，可能就是过三个月之后，这些呃，呃，stock 它会，嗯，基本上都进来，前面一段时间可能只有几只 stock 进来，所以我觉得可能出现了这个情况。
+嗯，okay，这是……就我觉得这是一个，这是一个 problem，因为就是 prod test 的这个 PnL 我觉得比较 make sense，就是就年初那个 dip，啊，就是……啊，尤其是……就如果看就 staging，它就是全年的 performance 啊，对，我觉得它年初，它……就如果它 fully，它是，它是那个 fully warm up 的话，它应该有……嗯，有……应该年初也会有 dip，就是……明白。对，就，就是……yeah，啊，对，就，就这个我觉得应该，应该 fix 一下。
+啊，明白，这个我就之后加一些就是之前的，呃，12 月底的一些 data 加进去，然后它应该就会变得正常，因为昨天这个跑完可能就是 12 点多，然后我就昨天还没来得及做这一部分，就简单先画了一下图。
+那个，就是 12 月底的那些 projection 肯定，就是……应该已经有了，对吧，从之前。
+啊，对对对。对，我加到这个 staging 里面。
+然后所以……啊。对，所以，okay，所以，所以你说 back……那个 warm up 是 backtest 的那一部分是吗？
+啊，是的，是的。
+啊，为什么？啊，这，所以，所以你 backtest 其实如果 starting from the very beginning 的话就没这个 issue 了，对吧？
+对。
+Okay。对，那你，那，那这样就可以了。嗯嗯。你只要加，make sure 一下就是，啊，make sure 一下这个，啊，就，就他那一段跟 prod test 没有这么大的差别。
+嗯，明白，好的。
+然后……然后对，就是今年，啊，啊，就 26 年 overall 是个 tough year，就是很多，啊，就是 basically 就之前 work 的 model 都今年都就是，啊，become much worse。啊，就相对来说，嗯，就是你做的 transfer model 还是 relatively 就是 better。啊，但是，就是当你在……就是 further，就是 align 那个 training objective to，就那个 backtest 的 implementation 的时候，嗯，它，啊，就是在那个，就我们反复 test 的那段时间内，就 23 年到可能 26 年中，嗯，啊，确实，确实有 improvement。啊，但它比方说 10 月份那个 drawdown 就是也变得，就是，就是更加明显。嗯。然后 10 月份的 move basically 就是 it's like very broad-based，就是 across 就是 quant，然后甚至 non-quant。嗯。啊，所以就是 basically by 就是，啊，怎么说呢，就 improving 这个 machine learning model，you are like，就是，you are 就是，就 getting closer to 就是那个比较 crowding 的 dimension，嗯，which 就是 it's kind of expected，就是，啊，啊，you know，it's not surprising。啊，但就是这里，反，反而是，the pitfall 在于就是，啊，就，就，啊，就 historical backtest is not the，就是 your end-all，end-all metric，就是……嗯嗯。然后所以，所以这个到，所以就是你，啊，就是 so far 你有大量的就是 backtest result，然后，啊，就中间如果比方说它 Sharpe ratio 就 differ by 就是，I don't know，10%，啊，or even 20%，就，就 given 就是，啊，就首先这个 backtest 其实也没有很长，对吧，尤其是它是一个，就是 slow turnover 的 data，然后其次就是，啊，啊，就是，啊，we are like，就是 talking about like multi-testing 这同一段时间 history，啊，啊，for quite a while，所以，就那些，那些 Sharpe differential 我觉得就很难，就是，啊，啊，很难就是直接 lead to conviction。啊，所以，啊，所以就这边就是，啊，you know，就是，就这个 model it's a，啊，it's a perfect example，啊，然后 versus 就我们最早做的那个，最简单的用三天的 drift train 的 model，反而在 10 月份的时候，就是 much better than this。
+对，我也看到了。嗯。
+嗯，所以，对，啊，所以我觉得这个 project 的，就是 for better or worse，就是我们的 starting point is like pretty high，就是 and it's probably better than I expected。然后，啊，就是，啊，然后，然后这个，这个 improvement make，啊，就，就是 improvement makes sense，but at the same time，啊，it makes sense at a conceptual level as well。嗯。啊，但是它 lead to 就是 more correlation to crowding，啊，这个也非常 reasonable。啊，然后，啊，就我觉得 given，given 就这个 starting point 和这个，就 where we end up，就是，啊，就是可能，就是没有更多的 juice 可以 squeeze at this point。啊，就是，就我们应该 observe out-of-sample，啊，有更多 out-of-sample evidence，然后，嗯，尤其是这个 model struggle 的时候，也许就是其他的 improvement 的 ideas，啊，尤其就是，啊，you know，given 就是 longer out-of-sample history 和一些就是 potential 的 downturn，就，就那个时候可能去，就是，啊，再，就，就在 revisit and re-improve 这个 model，it's more productive。嗯。啊，对，所以，啊，啊，yeah，we can talk about what to do next。啊，那，然后所以就，啊，啊，就是 close，我想就是，in order to close the loop，啊，就是，啊，我想，啊，就是那个，就是，就是 pre，我觉得 pre-delta 还是要……嗯。就我们现在还，还，还，还是缺一个就 pre-delta 的 component。然后所以我想就是 bring a model with pre-delta into production as well。嗯。啊，然后，然后你和，你发的这个，就是 Pearson IC，就我看它，就是，就 pre-delta 还是有一个非常 strong 的 1-day effect，啊。嗯。然后，但是它，它到 5-day 和 10-day 就 it's like zero to negative。嗯。然后从 15 天开始又变成正的。就是……就是你，嗯，你后来有就是 double check 就这个，就这个 pattern 是，是如何？因为这个，这个有点奇怪，说实话。
+呃……我，我 check 了一下，这个数据这些流程应该都是对的。呃，稍等一下，我看一下那个表。呃，对，但是我感觉这个原因，嗯，就是 100 一天的话，好像首先一天是前，就是短期里面最高的，然后从 40 天开始可能慢慢又回升。然后因为我觉得，呃，会不会说是一天的时候，因为就是当天就是发，呃，一述了这个 event，然后所以它当天会有一个比较强的一个影响，所以 correlation 会很高，然后因为我们，呃，后来用的那个 target 都是比如说 40 天、90 天或者 120 天一地的，所以它可能，呃，如果那个，呃，holding days，啊，对，这个，这个 IC 变得更长之后，又和这个 target 又会比较 align，所以它又会变好。
+嗯。就这个如果，啊，based on 你的 IC 的话，就是 basically，啊，就是，啊，就除掉第一天之外，嗯，就是比方说 day 2、day 3 到 day 5，啊，或者到 day 10，就那段时间应该是负的，对吧？因为，嗯，因为你的这个是 IC to cumulative，对，啊，drift，对吧？所以如果你就是 mimic 和 replicate 那个，啊，就是那，那个，那个 horizon in backtest 的话，你应该有个负的 PnL，对吧？
+对。
+比方说你 lag 一天，然后你 hold 的比方说 5 天或者 10 天……
+啊，那个 segment 是负的还是……
+对。
+嗯？
+啊啊，没有没有，就是这一段，比如说结到，呃，第二天到第五天之内这一段，这一段的 IC 是负的。
+
+就比方说你 lag 一天，然后你 hold 的比方说 5 天或者 10 天……
+啊，那个 segment 是负的还是……
+对。
+嗯？
+啊啊，没有没有，就是这一段，比如说结到第二天到第五天之内这一段，这一段的 IC 是负的。
+是这个意思。
+对。
+哦，对。
+对对对，所以，所以，所以你应该可以用 backtest verify 就是不是，是不是这样的？
+呃，明白。
+嗯，对。
+然后，还有，还，还有就是那个……就是 one day 这个……one，就是……嗯，就你，就你 prediction 有个 pred date 对吧，然后……
+嗯。
+然后你，你这边 IC table 的 one day 是那个 pred date 加 1 还是加 2？
+Pred date？Pred date，呃，pred date 是预测当天的，然后，呃，one day 应该是加 1。
+啊，okay，所以，所以你的 cutoff 是……就是……啊，就，就比方说 day T 的话，你的，你的 cutoff 是 9 点半或者 3 点半对吧？
+对。
+然后……然后你的 pred date 是等于 T 吗？还是等于 T 减 1？
+呃，9 点半，就是……呃，呃，对应的是 T 减 1。
+就是比如说到明天的 9 点半，然后它对应的是今天的那个 T。
+明天的……
+9 点半。
+然后那个……
+啊，it's exact，exact，对对对，所以……
+所以，啊，okay，所以 one day 你刚说，啊，one day 是 T 加 1，okay，I see，okay。
+啊，啊，不对，你刚说 one day 是 pred date 加 1。
+啊，但是 pred date 是 T 减 1 对吧？所以……
+对。
+啊……
+所以，所以这个 one day 是 pred date 还是，还是，呃，sorry，这个 one day 是 pred date 加 1 还是 pred date 加 2？
+啊，呃，就是 pred date 加 1。
+那 pred date 加 1 的话，就是那个……
+当天。
+就是你，啊……
+对，就是，就是比方说你 9 点半 acquire data 就是……
+嗯。
+就是那天。
+对，是的。
+Okay，就，就这一天应该 skip，因为我们不能 realize 那个 PnL，首先这个 return 是 close-to-close，就 9 点半已经……
+嗯。
+已经，已经，已经 missed 了。
+啊，其次就是，就那一天就是，要，那天 basically 就是 trade into position。
+啊，对，我不知道是不是我之前忘了跟你 clarify 这东西，就是……
+嗯。
+对，所以就 pred date 是……就，就那个 trade date 是 T，嗯，啊，pred date 是 T 减 1，然后 PnL date 是 T 加 1。
+或者 return date 是 T 加 1。
+嗯，明白。
+对，所以就是你，你，你第一个 trade，第一个 PnL date 应该是从那个时候开始。
+对。
+对，我 backtest 都是按这，这样去算的，会 skip 掉这几天，然后 IC 的时候我就，呃，直接没有去 skip 掉。
+所以……
+Okay。
+因为……
+Okay。
+对，因为我想着就是，啊，对，对，我之后可能再去调整一下 IC 计算。
+啊，graph，就是 graph 对，所以，所以那 5 day，就 5 day 包括就是第一，那一天吗？还是……
+啊，包括那一天。
+Okay，所以，就那一天应该要，应该 remove 掉，就是……
+嗯。
+你可以，你可以继续，你可以 keep 这个 convention，但是……
+就你，就是……比方说你 first，一，第一个 column 是 day one，然后……然后你要 include day two as well，然后，后面就是 2-to-5、2-to-10，嗯，2-to-15 这样。
+啊……对，如果是……我看一下。
+如果是 trade date 的话……
+
+喂？
+啊，你好。
+Okay。
+如果是 trade date 的话，应该，它的 effect 应该，应该更加明显啊。
+嗯嗯。
+好像……
+啊，就是……
+不知道你是不是有，是不是有 mix，有，有些，有一些就把这两天 mix 在一起的情况。
+就是，啊，就那个 trade date 的那个应该更加 significant。
+啊，就可能……可能是……可能跟那个 training objective 有关系，因为……
+嗯。
+对，然后……
+因为我，稍等一下，我看一下我的代码，我好像那个 IC 的 one day 应该是 pred date 加 2。
+我来确定，确认一下代码。
+
+哦，我应该是加 2，那应该是对的，因为我当时 shift 了负 2，所以应该是 pred date，这一天是文件名。
+它是 T，然后我是在……呃，这个 T 这一天的文件名它是开始到……比如说明天，今天如果是 T 的话，那就开始到明天的 9 点半的所有 data，然后算 IC 的 one day 就是后天这一天的……呃，那个 return。
+啊，return 是吧？
+对，对。
+
+Okay。
+Okay。
+嗯……
+Okay。
+那个……就……啊，就是，就我觉得还是可以，就是用那个 backtest verify 一下。
+好的。
+啊，就是那个，就，就 day 2 到 2-to-5 或 2-to-10 的这个……那个 negativity。
+嗯。
+因为，因为这个看上去非常 negative。
+好的。
+嗯……
+就是，这有点，有点奇怪，就它如果说，就是……这有……这 flat to negative 那也，那也说得过去，但是，啊，given 就 how high 那个 day one is……啊，it looks really，really negative，嗯。
+
+然后……
+然后我发现尤其是 new event 它是有这个情况，然后是 update 它好像就是……又是正常一些的。
+对，我，对，我看的就是 new，就是……
+对。
+new 的话就是你是，啊，就 based 上一个 event ID，然后选就是最早的那个，对吧？
+对，是的。
+嗯。
+That's somehow 就我不能 replicate 这个……
+就是……
+嗯。
+Yeah，anyway，就是 yeah，我觉得还是 double check 一下。
+好的，我再 verify 一下。
+啊……
+然后……然后就是 for 这个 pre-delta component，就是你 propose 的 model 是什么？
+就是 T 什么的？
+Pre-delta，呃，就是我现在 staging 里面的这个吗？
+啊，啊，pre-delta，呃，您说的这个 IC 是什么？
+啊，没有，就是，就 for pre-delta 就你 propose 的 model 是什么？
+啊，pre-delta。
+呃……pre-delta 我 propose 的……我看一眼，应该是……pre-delta 是 QA 加……呃，QA 加 pre-delta，然后 H 120 ED cap，然后加上 value adapt。
+
+啊，稍等一个。
+嗯。
+
+是 H120 ED cap，然后 value adapt。
+嗯，对。
+
+Value adapt。
+
+Okay，对，行，对，就是……行，那，就是……就这个吧，啊，就是按照你的……按照你 propose 的，就是……啊……
+
+就现在在 staging 的是……
+错啦，okay，是 H120，okay。
+行，那个，对，就这个吧，就是……
+嗯。
+对，啊……我，对，我觉得就是那个 IC 是要，是要 verify 一下的。
+嗯。
+嗯，主要是……就是 in case 就是你那个 IC 这个……啊，就是这个 evaluation 这个 step 还，就是还有一些……嗯……
+嗯。
+就是 minor issues，但是 regardless，就是 for production，就是你刚才说的，啊，H120 value adapt，嗯，就是……啊，就把那个也 productionize，然后所以，嗯，就现在 staging 这个 model，啊，once you 就是 verify 这个 backtest work，
+嗯。
+啊，你可以，可以把它就是……就，就 move into 就 prod 的 locations，然后，然后再把这个……就是包括 pre-delta 的 model 也 productionize，啊。
+就，就，就是……就，就，就是……
+So far 就是 this is the……this，these are the deliverables。
+嗯。
+那把这些做了就可以了。
+好，那就是说把现在 staging 的替换掉之前 production 里面的 2016 年之后那一些。
+是吗？
+啊，对，就是你 verify 那个 backtest 的，嗯，就年初那个，嗯，就跟可能就是，就 warm up 的 issue，啊，就是 make sure，make sure it's not there anymore。
+好的。
+然后你就可以……
+嗯。
+move into prod，对。
+嗯。
+然后，对，然后，然后就那个 pre-，呃，pre-delta 那个……
+嗯。
+啊，呃，对，然后我还有一个，啊，你，您还有别的问题？
+啊，你说，你说，你说。
+就是我还有一个问题，就是我发现其实我们现在回测是从 23 年到 25 年 6 月份。
+呃，那但是，呃……
+啊，25 年 6 月，啊，okay，我以为是 26 年。
+啊，到 26 年，对，不好意思说错了，25 年 6 月，对。
+但是，呃，就是……比如说我看了一下再之后的一些回测，比如说……之前在这一段回测的 Sharpe 不是很好的……比如说 H40，然后不加 to loss 的那些模型，好像在比如说 9 月、10 月、11 月都表现得好像都还不错，所以我在想就我们去 very，就是去 select 这个模型的时候，呃，我们需不需要就是除了回测这一段时间，然后再留出来一段时间去……呃，verify 一下，就是相当于是……嗯……我……
